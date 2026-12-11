@@ -1,0 +1,41 @@
+services:
+  agent:
+    build: .
+    environment:
+      APP_ROLE: agent
+      TOOL_URL: http://tool:8000/weather
+      OTEL_SERVICE_NAME: ai-agent-service
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_TRACES_SAMPLER: parentbased_always_on
+      OTEL_BSP_SCHEDULE_DELAY: "200"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: [tool, otel-collector]
+  tool:
+    build: .
+    environment:
+      APP_ROLE: tool
+      OTEL_SERVICE_NAME: weather-tool-service
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_TRACES_SAMPLER: parentbased_always_on
+      OTEL_BSP_SCHEDULE_DELAY: "200"
+    depends_on: [otel-collector]
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.137.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./collector.yaml:/etc/otelcol/config.yaml:ro
+    depends_on: [jaeger]
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    volumes:
+      - ./prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+  jaeger:
+    image: jaegertracing/jaeger:2.11.0
+    command: ["--config=/etc/jaeger/config.yaml"]
+    volumes:
+      - ./jaeger.yaml:/etc/jaeger/config.yaml:ro
+    ports:
+      - "127.0.0.1:16686:16686"

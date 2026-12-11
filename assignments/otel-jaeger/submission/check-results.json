@@ -1,0 +1,182 @@
+{
+  "results": [
+    {
+      "id": "P1.1",
+      "title": "Đủ 2 service trong Jaeger, đúng tên",
+      "max_points": 5,
+      "points": 5,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": []
+    },
+    {
+      "id": "P1.2",
+      "title": "Một request tạo một trace xuyên 2 service (SERVER của tool là con của CLIENT bên agent)",
+      "max_points": 12,
+      "points": 12,
+      "mode": "auto",
+      "evidence": "20/20 trace nối liền",
+      "trace_ids": [
+        "1836c177818fa33e1fa148f9b2d04232",
+        "0e7f273884c64501b26b91fd4443ff45",
+        "a18dfe9820da30894b064db9efec25c4"
+      ]
+    },
+    {
+      "id": "P1.3",
+      "title": "Span CLIENT/SERVER đúng span.kind và có attribute HTTP",
+      "max_points": 4,
+      "points": 4,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": [
+        "1836c177818fa33e1fa148f9b2d04232"
+      ]
+    },
+    {
+      "id": "P1.4",
+      "title": "Truyền context bằng instrumentation/propagator W3C chuẩn",
+      "max_points": 4,
+      "points": null,
+      "mode": "manual",
+      "evidence": "đọc code",
+      "trace_ids": []
+    },
+    {
+      "id": "P2.1",
+      "title": "tool_error: 503, đúng 3 lần gọi tool, resend_count, status ERROR",
+      "max_points": 9,
+      "points": 9,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": [
+        "c7ab59607fb4878709a9b0820300cf9e"
+      ]
+    },
+    {
+      "id": "P2.2",
+      "title": "tool_timeout: 504, span ERROR kèm exception event",
+      "max_points": 6,
+      "points": 6,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": [
+        "6616ea929a9f061932839870bd65e923"
+      ]
+    },
+    {
+      "id": "P2.3",
+      "title": "llm_error: 502, span LLM có status ERROR và exception event",
+      "max_points": 5,
+      "points": 5,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": [
+        "5e3449816dc86a482294b007a0681297"
+      ]
+    },
+    {
+      "id": "P2.4",
+      "title": "Request bình thường không có span ERROR; retry có backoff + jitter + trần (đọc code)",
+      "max_points": 5,
+      "points": 5,
+      "mode": "suggest",
+      "evidence": "trace sạch — người chấm kiểm tra code retry",
+      "trace_ids": [
+        "1836c177818fa33e1fa148f9b2d04232"
+      ]
+    },
+    {
+      "id": "P3.1",
+      "title": "Cấu hình qua OTEL_*; không ghi cứng endpoint; gửi trace qua Collector",
+      "max_points": 6,
+      "points": null,
+      "mode": "manual",
+      "evidence": "đọc compose + code",
+      "trace_ids": []
+    },
+    {
+      "id": "P3.2",
+      "title": "Span LLM theo GenAI semantic conventions hiện hành",
+      "max_points": 7,
+      "points": 7,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": [
+        "1836c177818fa33e1fa148f9b2d04232"
+      ]
+    },
+    {
+      "id": "P3.3",
+      "title": "Không lộ PII (email, số điện thoại) trong trace",
+      "max_points": 7,
+      "points": 7,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": [
+        "c1b20f212c104768dfce4a9a2d91a373"
+      ]
+    },
+    {
+      "id": "P4.1",
+      "title": "Compose đủ app, tool, Collector, Prometheus, Jaeger; image pin version",
+      "max_points": 5,
+      "points": 5,
+      "mode": "suggest",
+      "evidence": "ok",
+      "trace_ids": []
+    },
+    {
+      "id": "P4.2",
+      "title": "Collector sinh RED metrics (spanmetrics), Prometheus scrape được",
+      "max_points": 6,
+      "points": 6,
+      "mode": "auto",
+      "evidence": "ok (traces_span_metrics_calls_total, traces_span_metrics_duration_milliseconds_bucket)",
+      "trace_ids": []
+    },
+    {
+      "id": "P4.3",
+      "title": "API Monitor của Jaeger có dữ liệu calls, errors, latencies",
+      "max_points": 6,
+      "points": 6,
+      "mode": "auto",
+      "evidence": "ok",
+      "trace_ids": []
+    },
+    {
+      "id": "P4.4",
+      "title": "Ảnh tab Monitor có số liệu, error rate > 0",
+      "max_points": 3,
+      "points": null,
+      "mode": "manual",
+      "evidence": "xem ảnh",
+      "trace_ids": []
+    },
+    {
+      "id": "Q.1",
+      "title": "README: cách chạy, sơ đồ kiến trúc, 3 ảnh chụp",
+      "max_points": 5,
+      "points": null,
+      "mode": "manual",
+      "evidence": "đọc README",
+      "trace_ids": []
+    },
+    {
+      "id": "Q.2",
+      "title": "Code gọn, không secret, chạy được từ clone sạch",
+      "max_points": 5,
+      "points": null,
+      "mode": "manual",
+      "evidence": "đọc code",
+      "trace_ids": []
+    }
+  ],
+  "totals": {
+    "auto": 67,
+    "auto_max": 67,
+    "suggest": 10,
+    "suggest_max": 10,
+    "manual_max": 23
+  }
+}
